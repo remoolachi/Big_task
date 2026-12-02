@@ -1,5 +1,5 @@
 #include <vector>
-
+#include "Position.h"
 //ну или как они будут называться хз
 #include "Player.h"
 #include "Wall.h"
