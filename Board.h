@@ -21,7 +21,6 @@ class Board {
         Player& getPlayer(int playerId);
 
         Graph& getGraph();
-        Graph& getGraph();
 
         std::vector<Wall>& getWalls();
 
