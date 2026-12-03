@@ -1,3 +1,70 @@
-#include "Wall.h"
+#ifndef RULES_H
+#define RULES_H
+#include <queue>
 #include "Graph.h"
+#include "Exception.h"
 #include "Position.h"
+
+class Rules{
+public:
+    static bool pathExists(const Graph& graph,const Position& start, int goal){
+        bool visited[9][9]= {false};
+        std::queue<Position> q;
+        q.push(start);
+        visited[start.x][start.y]=true;
+
+        int dx[4]={0,0,-1,1};
+        int dy[4]={1,-1,0,0};
+        while(!q.empty()){
+            Position curr=q.front();
+            q.pop();
+            if(curr.y == goal){
+                return true;
+            }
+            
+            for(int dir=0;dir<4;dir++){
+                Position next(curr.x + dx[dir],curr.y + dy[dir]);
+                if(next.x<0 || next.x>=9 || next.y<0 || next.y>=9){
+                    continue;
+                }
+                if(visited[next.x][next.y]){
+                    continue;
+                }
+                if(!graph.hasEdge(curr,next)){
+                    continue;
+                }
+                visited[next.x][next.y]=true;
+                q.push(next);
+            }
+        }
+        return false;
+    }
+};
+void Rules_test(){
+    try{
+        Graph g;
+        if(!Rules::pathExists(g,Position(0,0),8)){
+            std::cout<<"1: ";
+            throw ExceptionNoPath();
+        }
+        Wall w(Position(0, 0), Orientation::Horizontal);
+        g.applyWall(w);
+        if (!Rules::pathExists(g, Position(0,0),8)) {
+            std::cout<<"2: ";
+            throw ExceptionNoPath();
+        }
+        Wall w1(Position(2, 1), Orientation::Horizontal);
+        Wall w2(Position(4, 4), Orientation::Vertical);
+        g.applyWall(w1);
+        g.applyWall(w2);
+        if (!Rules::pathExists(g, Position(0,0),8)) {
+            std::cout<<"3: ";
+            throw ExceptionNoPath();
+        }
+        std::cout << "Rules: OK" <<std::endl;
+    }
+    catch(const Exception& e){
+        std::cout<< e.error()<<std::endl;
+    }
+}
+#endif
