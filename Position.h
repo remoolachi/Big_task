@@ -39,9 +39,10 @@ void Position_test(){
         if (!p.isNeighbor(Position(3, 5))) {
             throw ExceptionNotNeighbor();
         }
+        std::cout << "Position: OK" << std::endl;
     }
     catch(const Exception& e){
         std::cout << e.error() << std::endl;
-    }
+    }  
 }
 #endif
