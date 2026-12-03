@@ -1,5 +1,9 @@
+#ifndef GRAPH_H
+#define GRAPH_H
 #include "Position.h"
 #include "Wall.h"
+#include "Exception.h"
+#include <iostream>
 class Graph{
     static const int size=9;
     bool edges[size][size][4];
@@ -72,5 +76,44 @@ public:
             removeEdge(Position(pos.x,pos.y+1),Position(pos.x+1,pos.y+1));
         }
     }
-    bool pathExists(const Position& start)const{}
 };
+void Graph_test(){
+    try{
+        Graph g;
+        Position a(0,0);
+        Position b(0,1);
+
+        if(!g.hasEdge(a,b)){
+            std::cout<<"1: ";
+            throw ExceptionNoPath();
+        }
+        g.removeEdge(a,b);
+        if (g.hasEdge(a,b)){
+            std::cout<<"2: ";
+            throw ExceptionNoPath();
+        }
+//установка стенки
+        Graph g2;
+        Wall w(Position(0,0), Orientation::Horizontal);
+        g2.applyWall(w);
+        if (g2.hasEdge(Position(0,0), Position(0,1))) {
+            std::cout<<"1: ";
+            throw ExceptionInvalidWall();
+        }
+        if (g2.hasEdge(Position(1,0), Position(1,1))) {
+            std::cout<<"2: ";
+            throw ExceptionInvalidWall();
+        }
+        if (!g2.hasEdge(Position(0, 0), Position(1, 0))) {
+            std::cout<<"3: ";
+            throw ExceptionInvalidWall();
+            
+        }
+        std::cout << "Graph: OK" <<std::endl;
+
+    }
+    catch(const Exception& e){
+        std::cout<< e.error() <<std::endl;
+    }
+}
+#endif
