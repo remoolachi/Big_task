@@ -1,6 +1,8 @@
 #ifndef POSITION_H
 #define POSITION_H
 #include <cmath>
+#include "Exception.h"
+#include <iostream>
 class Position{
 public:
     int x,y;
@@ -28,4 +30,18 @@ public:
         return false;
     }
 };
+void Position_test(){
+    try{
+        Position p(3,4);
+        if(p.x < 0 || p.y < 0){
+            throw ExceptionOutOfRange();
+        }
+        if (!p.isNeighbor(Position(3, 5))) {
+            throw ExceptionNotNeighbor();
+        }
+    }
+    catch(const Exception& e){
+        std::cout << e.error() << std::endl;
+    }
+}
 #endif
