@@ -21,7 +21,7 @@ class Wall{
         Position getPosition(){
             return position;
         }
-        Orientation getOrientaton(){
+        Orientation getOrientation(){
             return orientation;
         }
 
