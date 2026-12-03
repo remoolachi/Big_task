@@ -3,4 +3,11 @@
 
 //это нам говорили на паре, наверное, надо добавить
 #include <memory>
-std::unique_ptr<B> p = std::make_unique<C>(5) //вместо delete и new
+std::unique_ptr<B> p = std::make_unique<C>(5); //вместо delete и new
+//тут автоматический деструктор и указатель существует только в 1 объекте
+//в остальном работает как обычный указатель
+
+
+std::shared_ptr<B> p = std::make_shared<C>(5);
+
+std::weak_ptr<B> p = std::make_weak<C>(5); //не держит счётчик ссылок
