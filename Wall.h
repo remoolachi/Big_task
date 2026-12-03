@@ -18,10 +18,10 @@ class Wall{
             orientation = orient;
         }
 
-        Position getPosition(){
+        Position getPosition()const{
             return position;
         }
-        Orientation getOrientation(){
+        Orientation getOrientation()const{
             return orientation;
         }
 
