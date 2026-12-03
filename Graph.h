@@ -15,7 +15,7 @@ public:
         for(int x=0;x<size;x++){
             for(int y=0; y<size; y++){
                 for(int direction=0;direction<4;direction++){
-                    edges[x][y][direction];
+                    edges[x][y][direction]=true;
                 }
             }
         }
@@ -26,16 +26,19 @@ public:
         }
         int dx= to.x - from.x;
         int dy=to.y-from.y;
-
-        if(dx==0 && dy==-1){
+//вверх
+        if(dx==0 && dy==1){
             return edges[from.x][from.y][0];
         }
-        if(dx==0 && dy==1){
+//вниз
+        if(dx==0 && dy==-1){
             return edges[from.x][from.y][1];
         }
+//влево
         if(dx==-1 && dy==0){
             return edges[from.x][from.y][2];
         }
+//вправо
         if(dx==1 && dy==0){
             return edges[from.x][from.y][3];
         }
@@ -46,11 +49,11 @@ public:
         int dx= to.x - from.x;
         int dy=to.y-from.y;
 
-        if(dx==0 && dy==-1){
+        if(dx==0 && dy==1){
             edges[from.x][from.y][0] = false;
             edges[to.x][to.y][1] = false;
         }
-        if(dx==0 && dy==1){
+        if(dx==0 && dy==-1){
             edges[from.x][from.y][1]=false;
             edges[to.x][to.y][0] = false;
         }
