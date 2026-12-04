@@ -2,6 +2,7 @@
 #define RULES_H
 #include <queue>
 #include "Graph.h"
+#include "Player.h"
 #include "Exception.h"
 #include "Position.h"
 
@@ -38,6 +39,30 @@ public:
             }
         }
         return false;
+    }
+
+    static bool canMove(const Graph& graph, const Player& player, Position to){
+        Position from = player.getPosition();
+
+        if (to.x < 0 || to.x >= 9 || to.y < 0 || to.y >= 9) {
+            return false;
+        }
+
+        if (!from.isNeighbor(to)){
+            return false;
+        }
+
+        if (!graph.hasEdge(from, to)){
+            return false;
+        }
+
+        for (const Player& p : board.getPlayers()){
+            if (p.getId() != player.getId() && p.getPosition() == to){
+                return false;
+            }
+        }
+
+        return true;
     }
 };
 void Rules_test(){
