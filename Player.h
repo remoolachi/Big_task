@@ -27,10 +27,14 @@ class Player{
             return id;
         }
 
+        //перемещение игрока и проверка достижения цели
+        void setPosition(Position p){
+            position = p;
+        }
 
-
-
-
+        bool hasReachedGoal() const{
+            return position.y == goal;
+        }
 
 };
 #endif
