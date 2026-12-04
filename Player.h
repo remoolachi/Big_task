@@ -9,8 +9,23 @@ class Player{
     private:
         int id;
         Position position;
-        int goal;
+        int goal; //номер строки
     public:
+        Player(Position pos, int goalRow, int playerId){
+            position = pos;
+            goal = goalRow;
+            id = playerId;
+        }
+
+        Position getPosition() const{
+            return position;
+        }
+        int getGoal() const{
+            return goal;
+        }
+        int getId() const{
+            return id;
+        }
 
 
 
