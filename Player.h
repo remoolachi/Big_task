@@ -28,7 +28,7 @@ class Player{
         }
 
         //перемещение игрока и проверка достижения цели
-        void setPosition(Position p){
+        void movePosition(Position p){
             position = p;
         }
 
