@@ -67,8 +67,14 @@ class Board {
             return currentPlayer;
         }
 
-        void AddWall(const Wall& wall);
-        void MovePlayer(int playerId, Position newPosition);
+        void AddWall(const Wall& wall){
+            graph.applyWall(wall);
+            walls.push_back(wall);
+        };
+
+        void MovePlayer(int playerId, Position newPosition){
+            getPlayer(playerId).movePosition(newPosition);
+        };
 
         bool GetWall(Position from, Position to) const;
 };
