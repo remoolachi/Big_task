@@ -37,15 +37,8 @@ class FutureBoard{
             board.MovePlayer(playerId, newPos);
         }
 
-
-
-
-
-
-
-
-
-
-
+        void futureSwitchPlayer(){
+            board.SwitchPlayer();
+        }
 };
 #endif
