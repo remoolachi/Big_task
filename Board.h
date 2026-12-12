@@ -18,7 +18,10 @@ class Board {
         int currentPlayer;
 
     public:
-        Board();
+        //конструктор
+        Board(): players{ Player(Position(4, 0), 8, 1), Player(Position(4, 8), 0, 2) },
+                 currentPlayer(0){}
+
         void initialize();
 
         Player& getPlayer(int playerId);
