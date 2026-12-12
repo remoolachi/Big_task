@@ -39,7 +39,9 @@ class Board {
             }
         };
 
-        Graph& getGraph();
+        Graph& getGraph(){
+            return graph;
+        };
 
         std::vector<Wall>& getWalls();
 
