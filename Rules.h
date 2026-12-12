@@ -6,6 +6,7 @@
 #include "Player.h"
 #include "Exception.h"
 #include "Position.h"
+#include "FutureBoard.h"
 
 class Rules{
 public:
@@ -62,6 +63,24 @@ public:
             return false;
         }
 
+        return true;
+    }
+
+    static bool canPlaceWall(const Board& board, const Wall& wall){
+        Position pos = wall.getPosition();
+        if (pos.x < 0 || pos.x >= 8 || pos.y < 0 || pos.y >= 8){
+            return false;
+        }
+
+        FutureBoard fb(board);
+        fb.futureWall(wall);
+
+        for (int i = 1; i <= 2; i++){
+            const Player& p = fb.getPlayer(i);
+            if (!pathExists(fb.getGraph(), p.getPosition(), p.getGoal())){
+                return false;
+            }
+        }
         return true;
     }
 };
