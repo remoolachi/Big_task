@@ -84,6 +84,23 @@ class Board {
         bool GetWall(Position from, Position to) const{
             return graph.hasEdge(from, to);
         };
+
+
+        //проверка есть ли огрок на клетке
+        const Player* getPlayerAtSquare(Position pos) const{
+            int flag = 0;
+            int index = 0;
+            for (int i = 0; i < 2 && flag == 0; i++){
+                if (players[i].getPosition().isEqual(pos)){
+                    index = i;
+                    flag = 1;
+                }
+            }
+            if (flag == 1){
+                return &players[index];
+            }
+            return nullptr;
+        }
 };
 
 
