@@ -39,11 +39,21 @@ class Board {
             }
         };
 
+
         Graph& getGraph(){
             return graph;
         };
+        const Graph& getGraph() const{
+            return graph;
+        };
 
-        std::vector<Wall>& getWalls();
+
+        std::vector<Wall>& getWalls(){
+            return walls;
+        };
+        const std::vector<Wall>& getWalls() const{
+            return walls;
+        };
 
         void AddWall(const Wall& wall);
         void MovePlayer(int playerId, Position newPosition);
