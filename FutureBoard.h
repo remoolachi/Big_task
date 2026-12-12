@@ -13,7 +13,21 @@ class FutureBoard{
     public:
         FutureBoard(const Board& original) : board(original) {}
 
-        
+        const Board& getBoard() const{
+            return board;
+        }
+        Graph& getGraph(){
+            return board.getGraph();
+        }
+        const Graph& getGraph() const{
+            return board.getGraph();
+        }
+        Player& getPlayer(int id){
+            return board.getPlayer(id);
+        }
+        const Player& getPlayer(int id) const{
+            return board.getPlayer(id);
+        }
 
 
 
