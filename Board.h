@@ -63,6 +63,10 @@ class Board {
             return players[currentPlayer];
         }
 
+        int currentIndex() const{
+            return currentPlayer;
+        }
+
         void AddWall(const Wall& wall);
         void MovePlayer(int playerId, Position newPosition);
 
