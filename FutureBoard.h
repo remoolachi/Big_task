@@ -1,0 +1,26 @@
+#ifndef FUTUREBOARD_H
+#define FUTUREBOARD_H
+
+#include "Board.h"
+#include "Wall.h"
+#include "Rules.h"
+#include "Exception.h"
+#include <iostream>
+
+class FutureBoard{
+    private:
+        Board board;
+    public:
+
+
+
+
+
+
+
+
+
+
+
+};
+#endif
