@@ -81,7 +81,9 @@ class Board {
             getPlayer(playerId).movePosition(newPosition);
         };
 
-        bool GetWall(Position from, Position to) const;
+        bool GetWall(Position from, Position to) const{
+            return graph.hasEdge(from, to);
+        };
 };
 
 
