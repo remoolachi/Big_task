@@ -24,7 +24,20 @@ class Board {
 
         void initialize();
 
-        Player& getPlayer(int playerId);
+        Player& getPlayer(int playerId){
+            for (int i = 0; i < 2; i++){
+                if (players[i].getId() == playerId){
+                    return players[i];
+                }
+            }
+        };
+        const Player& getPlayer(int playerId) const{
+            for (int i = 0; i < 2; i++){
+                if (players[i].getId() == playerId){
+                    return players[i];
+                }
+            }
+        };
 
         Graph& getGraph();
 
