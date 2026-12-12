@@ -72,6 +72,11 @@ class Board {
             walls.push_back(wall);
         };
 
+
+        void SwitchPlayer(){
+            currentPlayer = 1 - currentPlayer;
+        }
+
         void MovePlayer(int playerId, Position newPosition){
             getPlayer(playerId).movePosition(newPosition);
         };
