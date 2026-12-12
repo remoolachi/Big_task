@@ -30,6 +30,14 @@ class FutureBoard{
         }
 
 
+        void futureWall(const Wall& wall){
+            board.AddWall(wall);
+        }
+        void futureMove(int playerId, Position newPos){
+            board.MovePlayer(playerId, newPos);
+        }
+
+
 
 
 
