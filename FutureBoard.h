@@ -11,6 +11,9 @@ class FutureBoard{
     private:
         Board board;
     public:
+        FutureBoard(const Board& original) : board(original) {}
+
+        
 
 
 
