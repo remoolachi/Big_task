@@ -40,4 +40,10 @@ public:
         return "Wall collides with another wall or border";
     }
 };
+class ExceptionIncorrectId: public Exception{
+public:
+    const char* error() const override {
+        return "Incorrect player id";
+    }
+};
 #endif

@@ -116,19 +116,18 @@ class Board {
             return nullptr;
         }
 };
-inline void Board_test() {
-    try {
+void Board_test(){
+    try{
         Board b;
-        // 3. getPlayer
+//getPlayer
         if (b.getPlayer(1).getId()!= 1) {
             std::cout << "1: ";
-            throw ExceptionOutOfRange();
+            throw ExceptionIncorrectId();
         }
         if (b.getPlayer(2).getId()!= 2) {
             std::cout << "2: ";
-            throw ExceptionOutOfRange();
+            throw ExceptionIncorrectId();
         }
-
         const Player* p = b.getPlayerAtSquare(Position(4, 0));
         if (p == nullptr || p->getId() != 1){
             std::cout << "3: ";
@@ -148,7 +147,6 @@ inline void Board_test() {
         if (b.getWalls().size()!= 1){
             throw ExceptionInvalidWall();
         }
-        // После стены проход (0,0) -> (0,1) должен быть закрыт
         if (!b.GetWall(Position(0, 0), Position(0, 1))){
             throw ExceptionWallCollision();
         }

@@ -45,7 +45,7 @@ void Player_test(){
         Player p(Position(4, 0), 8, 1);
         if (p.getId()!= 1){
             std::cout << "1: ";
-            throw ExceptionOutOfRange();
+            throw ExceptionIncorrectId();
         }
         if (p.getGoal()!= 8){
             std::cout << "2: ";
