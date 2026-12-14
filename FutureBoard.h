@@ -7,7 +7,7 @@
 #include "Exception.h"
 #include <iostream>
 
-class FutureBoard{
+class FutureBoard : public Board{
     private:
         Board board;
     public:
