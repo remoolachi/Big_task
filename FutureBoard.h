@@ -8,13 +8,11 @@
 #include <iostream>
 
 class FutureBoard : public Board{
-    private:
-        Board board;
     public:
         //конструктор
-        FutureBoard(const Board& original) : board(original) {}
+        FutureBoard(const Board& original) : Board(original) {}
         //конструктор копирования
-        FutureBoard(const FutureBoard& other) : board(other.board) {}
+        FutureBoard(const FutureBoard& other) : Board(other) {}
 
         const Board& getBoard() const{
             return board;
