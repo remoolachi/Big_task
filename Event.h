@@ -3,6 +3,9 @@
 
 #include "Position.h"
 #include "Wall.h"
+#include <vector>
+#include <functional>
+#include <type_traits>
 
 class Event{
     public:
@@ -21,6 +24,24 @@ class StepEvent : public Event{
 public:
     int direction;   //0 -вверх, 1-вниз, 2-влево, 3-вправо
     StepEvent(int dir) : direction(dir) {}
+};
+
+template <typename T>
+class EventDispatcher{
+    static_assert(std::is_base_of<Event, T>::value, "T must inherit from Event");
+
+    std::vector<std::function<void(const T&)>> listeners;
+
+    public:
+        void subscribe(std::function<void(const T&)> callback){
+            listeners.push_back(callback);
+        }
+
+        void dispatch(const T& event) {
+            for (auto& listener : listeners) {
+                listener(event);
+            }
+        }
 };
 
 #endif
