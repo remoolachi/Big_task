@@ -11,7 +11,10 @@ class FutureBoard{
     private:
         Board board;
     public:
+        //конструктор
         FutureBoard(const Board& original) : board(original) {}
+        //конструктор копирования
+        FutureBoard(const FutureBoard& other) : board(other.board) {}
 
         const Board& getBoard() const{
             return board;
