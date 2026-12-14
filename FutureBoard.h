@@ -14,32 +14,16 @@ class FutureBoard : public Board{
         //конструктор копирования
         FutureBoard(const FutureBoard& other) : Board(other) {}
 
-        const Board& getBoard() const{
-            return board;
-        }
-        Graph& getGraph(){
-            return board.getGraph();
-        }
-        const Graph& getGraph() const{
-            return board.getGraph();
-        }
-        Player& getPlayer(int id){
-            return board.getPlayer(id);
-        }
-        const Player& getPlayer(int id) const{
-            return board.getPlayer(id);
-        }
-
-
+        
         void futureWall(const Wall& wall){
-            board.AddWall(wall);
+            AddWall(wall);
         }
         void futureMove(int playerId, Position newPos){
-            board.MovePlayer(playerId, newPos);
+            MovePlayer(playerId, newPos);
         }
 
         void futureSwitchPlayer(){
-            board.SwitchPlayer();
+            SwitchPlayer();
         }
 };
 #endif
