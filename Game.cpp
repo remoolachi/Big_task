@@ -54,6 +54,21 @@ class Game{
             }
         }
 
+        void run(){
+            while (true){
+                //render.draw(board);
+                int flag = 1;
+                while(flag){
+                    if (board.getCurrentPlayer().hasReachedGoal()){
+                        std::cout << "Игрок " << board.getCurrentPlayer().getId() << "попеда" << std::endl;
+                        flag = 0;
+                    }
+
+                    keyboard.Dispatch();
+                }
+            }
+        }
+
 
 
 
