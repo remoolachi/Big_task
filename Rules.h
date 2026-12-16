@@ -117,17 +117,22 @@ void Rules_test(){
             std::cout<<"3: ";
             throw ExceptionNoPath();
         }
-        std::cout << "Rules: OK" <<std::endl;
+        
     
 
-    Board b;
-    b.MovePlayer(2,Position(4,1));
-    const Player& p1=b.getPlayer(1);
-    if(!Rules::canMove(b,b.getGraph(),p1,Position(4,1))){
-        std::cout<<"4: ";
-        throw ExceptionNoPath();
-    }
-
+        Board b;
+        b.MovePlayer(2,Position(4,1));
+        const Player& p1=b.getPlayer(1);
+        if(!Rules::canMove(b,b.getGraph(),p1,Position(4,1))){
+            std::cout<<"4: ";
+            throw ExceptionNoPath();
+        }
+        Wall wJump(Position(4,1),Orientation::Horizontal);
+        b.AddWall(wJump);
+        if(Rules::canMove(b,b.getGraph(),p1,Position(4,1))){
+            throw ExceptionWallCollision();
+        }
+        std::cout << "Rules: OK" <<std::endl;
     }
     catch(const Exception& e){
         std::cout<< e.error()<<std::endl;
