@@ -169,7 +169,7 @@ void Bot_test(){
         bot.chooseAction(b2);
 //ChooseWall находит стенку
         Board b3;
-        b3.getPlayer(2).movePosition(Position(4, 3));
+        b3.getPlayer(2).movePosition(Position(2, 3));
         Wall w(Position(0, 0), Orientation::Horizontal);
         if (!bot.chooseWall(b3, 1, 2, w)){
             std::cout << "3: ";
