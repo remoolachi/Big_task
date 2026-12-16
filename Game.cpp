@@ -22,16 +22,12 @@ class Game{
         //постановка стены
         void handleWall(const WallEvent& e){
             Wall wall(e.pos, e.orient);
-            int flag = 1;
-            while (flag){
-                if (!Rules::canPlaceWall(board, wall)){
-                    std::cout << "ошибко" << std::endl;
-                    flag = 0;
-                }
-
-                board.AddWall(wall);
-                board.SwitchPlayer();
+            if (!Rules::canPlaceWall(board, wall)){
+                throw ExceptionInvalidWall();
             }
+
+            board.AddWall(wall);
+            board.SwitchPlayer();
         }
 
         //шаг
@@ -42,18 +38,12 @@ class Game{
             int dy[4] = {1, -1, 0, 0};
 
             Position to(from.x + dx[e.direction], from.y + dy[e.direction]);
-            int flag = 1;
-            while (flag){
-                if (!Rules::canMove(board, board.getGraph(), board.getCurrentPlayer(), to)){
-                    std::cout << "ошибко" << std::endl;
-                    flag = 0;
-                }
-
-                board.MovePlayer(board.getCurrentPlayer().getId(), to);
-                board.SwitchPlayer();
+            if (!Rules::canMove(board, board.getGraph(), board.getCurrentPlayer(), to)){
+                throw ExceptionNoPath();
             }
+            board.MovePlayer(board.getCurrentPlayer().getId(), to);
+            board.SwitchPlayer();
         }
-
         void run(){
             while (true){
                 //render.draw(board);
