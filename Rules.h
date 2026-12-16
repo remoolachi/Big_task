@@ -121,7 +121,7 @@ void Rules_test(){
     
 
         Board b;
-        b.MovePlayer(2,Position(4,1));
+        b.getPlayer(2).movePosition(Position(4, 1));
         const Player& p1=b.getPlayer(1);
         if(!Rules::canMove(b,b.getGraph(),p1,Position(4,1))){
             std::cout<<"4: ";
