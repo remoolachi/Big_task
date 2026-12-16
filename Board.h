@@ -38,7 +38,7 @@ class Board {
                     return players[i];
                 }
             }
-            throw ExceptionOutOfRange();
+            throw ExceptionIncorrectId();
         };
 
 
