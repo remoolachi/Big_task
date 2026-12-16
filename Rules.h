@@ -7,14 +7,22 @@
 #include "Exception.h"
 #include "Position.h"
 #include "FutureBoard.h"
+#define INF 1e6
 
 class Rules{
 public:
-    static bool pathExists(const Graph& graph,const Position& start, int goal){
+    static int pathLength(const Graph& graph,const Position& start, int goal){
         bool visited[9][9]= {false};
+        int dist[9][9];
+        for(int i=0;i<9;i++){
+            for(int j=0;j<9;j++){
+                dist[i][j]=INF;
+            }
+        }
         std::queue<Position> q;
         q.push(start);
         visited[start.x][start.y]=true;
+        dist[start.x][start.y]=0;
 
         int dx[4]={0,0,-1,1};
         int dy[4]={1,-1,0,0};
@@ -22,7 +30,7 @@ public:
             Position curr=q.front();
             q.pop();
             if(curr.y == goal){
-                return true;
+                return dist[curr.x][curr.y];
             }
             
             for(int dir=0;dir<4;dir++){
@@ -37,10 +45,14 @@ public:
                     continue;
                 }
                 visited[next.x][next.y]=true;
+                dist[next.x][next.y] = dist[curr.x][curr.y] + 1;
                 q.push(next);
             }
         }
-        return false;
+        return INF;
+    }
+    static bool pathExists(const Graph& graph,const Position& start, int goal){
+        return pathLength(graph,start,goal)!=INF;
     }
 
     static bool canMove(const Board& board, const Graph& graph, const Player& player, Position to){
