@@ -88,7 +88,35 @@ class Board {
                 newPosition.y < 0 || newPosition.y >= SIZE){
                 throw ExceptionOutOfRange();
             }
-            getPlayer(playerId).movePosition(newPosition);
+            Player& p = getPlayer(playerId);
+            Position from = p.getPosition();
+
+            if(!from.isNeighbor(newPosition)){
+                throw ExceptionNotNeighbor();
+            }
+            if (!graph.hasEdge(from, newPosition)){
+                throw ExceptionNoPath();
+            }
+
+            const Player* other =getPlayerAtSquare(newPosition);
+            if(other!=nullptr && other->getId()!=playerId){
+                int dx =newPosition.x -from.x;
+                int dy=newPosition.y - from.y;
+                Position jump(newPosition.x + dx,newPosition.y+dy);
+                if (jump.x<0 || jump.x>=9 || jump.y<0 || jump.y >=9){
+                    throw ExceptionOutOfRange();
+                }
+                if(getPlayerAtSquare(jump)!=nullptr){
+                    throw ExceptionOutOfRange();
+                }
+                if(!graph.hasEdge(newPosition,jump)){
+                    throw ExceptionWallCollision();
+                }
+                p.movePosition(jump);
+                return;
+            }
+            p.movePosition(newPosition);
+
         };
 
         bool GetWall(Position from, Position to) const{
