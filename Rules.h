@@ -63,7 +63,7 @@ public:
             int dx =to.x -from.x;
             int dy=to.y - from.y;
             Position jump(to.x + dx,to.y+dy);
-            if (jump.x<0 || jump.x>9 || jump.y<0 || jump.y >=9){
+            if (jump.x<0 || jump.x>=9 || jump.y<0 || jump.y >=9){
                 return false;
             }
             if(board.getPlayerAtSquare(jump)!=nullptr){
