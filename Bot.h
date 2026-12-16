@@ -11,7 +11,49 @@
 class Bot{
 public:
     Bot(EventDispatcher<StepEvent>& sd, EventDispatcher<WallEvent>& wd) : stepDispatcher(sd), wallDispatcher(wd) {}
+    Position chooseMove(const Board& board){
+        const Player& me = board.getCurrentPlayer();
+        Position from = me.getPosition();
+        int goal = me.getGoal();
 
+        int dx[4] = {0, 0, -1, 1};
+        int dy[4] = {1, -1, 0, 0};
+
+        Position best(-1, -1);
+        int bestDist = INF;
+
+        for (int dir = 0; dir < 4; dir++){
+            Position next(from.x + dx[dir], from.y + dy[dir]);
+            if (next.x < 0 || next.x >= 9 || next.y < 0 || next.y >= 9){
+                continue;
+            }
+            if (!board.getGraph().hasEdge(from, next)){
+                continue;
+            }
+            Position target = next;
+            const Player* other = board.getPlayerAtSquare(next);
+            if (other != nullptr && other->getId() != me.getId()){
+                Position jump(next.x + dx[dir], next.y + dy[dir]);
+                if (jump.x < 0 || jump.x >= 9 || jump.y < 0 || jump.y >= 9){
+                    continue;
+                }
+                if (board.getPlayerAtSquare(jump) != nullptr){
+                    continue;
+                }
+                if (!board.getGraph().hasEdge(next, jump)){
+                    continue;
+                }
+                target = jump;
+            }
+
+            int d = Rules::pathLength(board.getGraph(), target, goal);
+            if (d < bestDist){
+                bestDist = d;
+                best = target;
+            }
+        }
+        return best;
+    }
     void chooseAction(const Board& board){
         const Player& bot = board.getCurrentPlayer();
         int botId = bot.getId();
