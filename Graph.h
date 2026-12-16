@@ -3,7 +3,9 @@
 #include "Position.h"
 #include "Wall.h"
 #include "Exception.h"
+#include "Direction.h"
 #include <iostream>
+
 class Graph{
     static const int size=9;
     bool edges[size][size][4];
@@ -20,6 +22,7 @@ public:
             }
         }
     }
+    
     bool hasEdge(const Position& from, const Position& to)const{
         if(!from.isNeighbor(to)){
             return false;
@@ -28,19 +31,19 @@ public:
         int dy=to.y-from.y;
 //вверх
         if(dx==0 && dy==1){
-            return edges[from.x][from.y][0];
+            return edges[from.x][from.y][UP];
         }
 //вниз
         if(dx==0 && dy==-1){
-            return edges[from.x][from.y][1];
+            return edges[from.x][from.y][DOWN];
         }
 //влево
         if(dx==-1 && dy==0){
-            return edges[from.x][from.y][2];
+            return edges[from.x][from.y][LEFT];
         }
 //вправо
         if(dx==1 && dy==0){
-            return edges[from.x][from.y][3];
+            return edges[from.x][from.y][RIGHT];
         }
         return false;
     }

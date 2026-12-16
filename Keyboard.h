@@ -2,6 +2,8 @@
 #define KEYBOARD_H
 
 #include "Event.h"
+#include "Exception.h"
+#include "Direction.h"
 #include <iostream>
 
 class Keyboard{
@@ -12,18 +14,21 @@ class Keyboard{
             char key;
             std::cout << "1 - поставить стенку, 2 - сделать шаг: ";
             std::cin >> key;
-
-            if (key == '1'){
-                handleWall();
+            try{
+                if (key == '1'){
+                    handleWall();
+                }
+                else if (key == '2'){
+                    handleStep();
+                }
+                else{
+                    throw ExceptionWrongKey();
+                }
             }
-            else if (key == '2'){
-                handleStep();
-            }
-            else{
-                std::cout << "error" << std::endl;
+            catch(const ExceptionWrongKey&){
+                std::cout << "Wrong key, try again" << std::endl;
             }
         }
-
     private:
         EventDispatcher<WallEvent>& wallDispatcher;
         EventDispatcher<StepEvent>& stepDispatcher;
@@ -33,11 +38,9 @@ class Keyboard{
             int cursorY = 4;
             Orientation orient = Orientation::Horizontal;
             bool cont = true; //флаг продолжения работы цикла (выбора расположения и вида стенки)
-
+            std::cout<< "WASD — двигать, H/V — ориентация, E — поставить, Q — отмена";
             while (cont){
                 //за что отвечат клавиши (это по идее надо вывести на экран для игрока)
-                std::cout<< "WASD — двигать, H/V — ориентация, E — поставить, Q — отмена";
-
                 char key;
                 std::cin >> key;
 
@@ -67,7 +70,7 @@ class Keyboard{
                     cont = false;
                 }
                 else{ //ну и это на всякий
-                    std::cout << "nekaya oshibka" << std::endl;
+                    throw ExceptionWrongKey();
                 }
             }
         }
@@ -79,31 +82,23 @@ class Keyboard{
 
             int d = -1;
             if (dir == 'w'){
-                d = 0;
+                d = UP;
             }
             else if (dir == 's'){
-                d = 1;
+                d = DOWN;
             }
             else if (dir == 'a'){
-                d = 2;
+                d = LEFT;
             }
             else if (dir == 'd'){
-                d = 3;
+                d = RIGHT;
             }
 
-            if (d == -1) {
-                std::cout << "vse slomalos" << std::endl;
+            else{
+                throw ExceptionWrongKey();
             }
 
             stepDispatcher.dispatch(StepEvent(d));
         }
 };
-
-
-
-
-
-
-
-
 #endif

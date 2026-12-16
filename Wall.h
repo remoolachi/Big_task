@@ -1,3 +1,5 @@
+#ifndef WALL_H
+#define WALL_H
 #include "Position.h"
 
 enum class Orientation{
@@ -26,3 +28,4 @@ class Wall{
         }
 
 };
+#endif
