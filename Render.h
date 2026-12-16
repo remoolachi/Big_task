@@ -1,12 +1,26 @@
 #ifndef SDLRENDER_H
 #define SDLRENDER_H
 #include <SDL.h>
-
+#include "Board.h"
 
 class Render{
 private:
     SDL_Window* window;
     SDL_Renderer* renderer;
+    static const int cellSize = 80;
+    static const int offsetX = 0;
+    static const int offsetY = 0;
+    void drawField(){
+        for (int i=0; i<9;i++) {
+            for (int j= 0; j<9;j++) {
+                SDL_Rect rect = { offsetX + i*cellSize, offsetY + j* cellSize, cellSize, cellSize};
+                SDL_SetRenderDrawColor(renderer, 220, 220, 220, 255);
+                SDL_RenderFillRect(renderer, &rect);
+                SDL_SetRenderDrawColor(renderer, 100, 100, 100, 255);
+                SDL_RenderDrawRect(renderer, &rect);
+            }
+        }
+    }
 public:
     Render(){
         SDL_Init(SDL_INIT_VIDEO);
@@ -17,6 +31,13 @@ public:
         SDL_DestroyRenderer(renderer);
         SDL_DestroyWindow(window);
         SDL_Quit();
+    }
+    
+    void draw(const Board& board){
+        SDL_SetRenderDrawColor(renderer, 240, 240, 240, 255);
+        SDL_RenderClear(renderer);
+        drawField();
+        SDL_RenderPresent(renderer);
     }
 };
 #endif
