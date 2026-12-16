@@ -60,7 +60,19 @@ public:
 
         const Player* other = board.getPlayerAtSquare(to);
         if (other != nullptr && other->getId() != player.getId()){
-            return false;
+            int dx =to.x -from.x;
+            int dy=to.y - from.y;
+            Position jump(to.x + dx,to.y+dy);
+            if (jump.x<0 || jump.x>9 || jump.y<0 || jump.y >=9){
+                return false;
+            }
+            if(board.getPlayerAtSquare(jump)!=nullptr){
+                return false;
+            }
+            if(!graph.hasEdge(to,jump)){
+                return false;
+            }
+            return true;
         }
 
         return true;
