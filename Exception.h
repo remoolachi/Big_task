@@ -46,4 +46,10 @@ public:
         return "Incorrect player id";
     }
 };
+class ExceptionWrongKey: public Exception{
+public:
+    const char* error() const override {
+        return "Wrong key";
+    }
+};
 #endif
