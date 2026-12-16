@@ -3,6 +3,7 @@
 
 #include "Event.h"
 #include "Exception.h"
+#include "Direction.h"
 #include <iostream>
 
 class Keyboard{
@@ -81,16 +82,16 @@ class Keyboard{
 
             int d = -1;
             if (dir == 'w'){
-                d = 0;
+                d = UP;
             }
             else if (dir == 's'){
-                d = 1;
+                d = DOWN;
             }
             else if (dir == 'a'){
-                d = 2;
+                d = LEFT;
             }
             else if (dir == 'd'){
-                d = 3;
+                d = RIGHT;
             }
 
             else{

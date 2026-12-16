@@ -6,4 +6,5 @@
 #include "Position.h"
 #include "Wall.h"
 #include "Exception.h"
+#include "Direction.h"
 #endif
