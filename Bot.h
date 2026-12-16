@@ -145,5 +145,40 @@ private:
         throw ExceptionOutOfRange();
     }
 };
-
+void Bot_test(){
+    try{
+        EventDispatcher<StepEvent> sd;
+        EventDispatcher<WallEvent> wd;
+        Bot bot(sd, wd);
+//chooseMove для игрока 1 в (4,1)
+        Board b;
+        Position step = bot.chooseMove(b);
+        if (!step.isEqual(Position(4, 1))){
+            std::cout << "1: ";
+            throw ExceptionNoPath();
+        }
+//chooseMove для игрока 2 в (4,7)
+        b.SwitchPlayer();
+        step = bot.chooseMove(b);
+        if (!step.isEqual(Position(4, 7))){
+            std::cout << "2: ";
+            throw ExceptionNoPath();
+        }
+//chooseAction не падает
+        Board b2;
+        bot.chooseAction(b2);
+//ChooseWall находит стенку
+        Board b3;
+        b3.getPlayer(2).movePosition(Position(4, 3));
+        Wall w(Position(0, 0), Orientation::Horizontal);
+        if (!bot.chooseWall(b3, 1, 2, w)){
+            std::cout << "3: ";
+            throw ExceptionInvalidWall();
+        }
+        std::cout << "Bot: OK" << std::endl;
+    }
+    catch (const Exception& e){
+        std::cout << e.error() << std::endl;
+    }
+}
 #endif
