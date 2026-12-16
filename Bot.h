@@ -19,7 +19,7 @@ public:
         int dx[4] = {0, 0, -1, 1};
         int dy[4] = {1, -1, 0, 0};
 
-        Position best(-1, -1);
+        Position best(INF, INF);
         int bestDist = INF;
 
         for (int dir = 0; dir < 4; dir++){
@@ -69,7 +69,12 @@ public:
         int botDist = Rules::pathLength(board.getGraph(),bot.getPosition(),bot.getGoal());
         int playerDist=Rules::pathLength(board.getGraph(),player.getPosition(),player.getGoal());
         if(playerDist<botDist){}
-
+        Position step = chooseMove(board);
+        if(step.isEqual(Position(INF,INF))){
+            throw ExceptionNoPath();
+        }
+        Direction d=directionFromPositions(bot.getPosition(),step);
+        stepDispatcher.dispatch(StepEvent(d));
 
     }
 private:
