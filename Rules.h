@@ -118,9 +118,20 @@ void Rules_test(){
             throw ExceptionNoPath();
         }
         std::cout << "Rules: OK" <<std::endl;
+    
+
+    Board b;
+    b.MovePlayer(2,Position(4,1));
+    const Player& p1=b.getPlayer(1);
+    if(!Rules::canMove(b,b.getGraph(),p1,Position(4,1))){
+        std::cout<<"4: ";
+        throw ExceptionNoPath();
+    }
+
     }
     catch(const Exception& e){
         std::cout<< e.error()<<std::endl;
     }
+
 }
 #endif
