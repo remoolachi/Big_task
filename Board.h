@@ -30,7 +30,7 @@ class Board {
                     return players[i];
                 }
             }
-            throw ExceptionOutOfRange();
+            throw ExceptionIncorrectId();
         };
         const Player& getPlayer(int playerId) const{
             for (int i = 0; i < 2; i++){
@@ -72,6 +72,9 @@ class Board {
         void AddWall(const Wall& wall){
             Position pos = wall.getPosition();
             if (pos.x < 0 || pos.x >= SIZE || pos.y<0 || pos.y>= SIZE){
+                throw ExceptionOutOfRange();
+            }
+            if (pos.x+1 >= SIZE || pos.y+1 >= SIZE){
                 throw ExceptionOutOfRange();
             }
             graph.applyWall(wall);
@@ -224,7 +227,7 @@ void Board_test(){
         try{
             b.getPlayer(3);
         }
-        catch (const ExceptionOutOfRange&){
+        catch (const ExceptionIncorrectId&){
             thrown = true;
         }
         if (!thrown) {
