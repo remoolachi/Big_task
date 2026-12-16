@@ -6,12 +6,29 @@
 #include "Exception.h"
 #include "Event.h"
 #include "Direction.h"
+#include "Rules.h"
 
 class Bot{
 public:
     Bot(EventDispatcher<StepEvent>& sd, EventDispatcher<WallEvent>& wd) : stepDispatcher(sd), wallDispatcher(wd) {}
 
     void chooseAction(const Board& board){
+        const Player& bot = board.getCurrentPlayer();
+        int botId = bot.getId();
+        int playerId = 0;
+        if(botId==1){
+            playerId = 2;
+        }
+        else{
+            playerId = 1;
+        }
+        const Player& player = board.getPlayer(playerId);
+
+        int botDist = Rules::pathLength(board.getGraph(),bot.getPosition(),bot.getGoal());
+        int playerDist=Rules::pathLength(board.getGraph(),player.getPosition(),player.getGoal());
+        if(playerDist<botDist){}
+
+
     }
 private:
     EventDispatcher<StepEvent>& stepDispatcher;
