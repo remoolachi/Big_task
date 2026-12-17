@@ -34,10 +34,10 @@ private:
                 cellSize - 40
             };
             if (id == 1){
-                SDL_SetRenderDrawColor(renderer, 200, 50, 50, 255);
+                SDL_SetRenderDrawColor(renderer, 50, 50, 200, 255);
             }
             else{
-                SDL_SetRenderDrawColor(renderer, 50, 50, 200, 255);
+                SDL_SetRenderDrawColor(renderer, 200, 50, 50, 255);
             }
             SDL_RenderFillRect(renderer, &rect);
         }
