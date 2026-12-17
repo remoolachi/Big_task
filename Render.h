@@ -3,6 +3,8 @@
 #define SDL_MAIN_HANDLED
 #include <SDL.h>
 #include "Board.h"
+#include "Position.h"
+#include "Wall.h"
 
 class Render{
 private:
@@ -22,6 +24,25 @@ private:
             }
         }
     }
+    void drawPlayers(const Board& board){
+        for (int id = 1; id <= 2; id++){
+            Position p = board.getPlayer(id).getPosition();
+            SDL_Rect rect = {
+                offsetX + p.x * cellSize + 20,
+                offsetY + p.y * cellSize + 20,
+                cellSize - 40,
+                cellSize - 40
+            };
+            if (id == 1){
+                SDL_SetRenderDrawColor(renderer, 200, 50, 50, 255);
+            }
+            else{
+                SDL_SetRenderDrawColor(renderer, 50, 50, 200, 255);
+            }
+            SDL_RenderFillRect(renderer, &rect);
+        }
+    }
+    void drawWalls(const Board& board){}
 public:
     Render(){
         SDL_Init(SDL_INIT_VIDEO);
@@ -38,6 +59,8 @@ public:
         SDL_SetRenderDrawColor(renderer, 240, 240, 240, 255);
         SDL_RenderClear(renderer);
         drawField();
+        drawPlayers(board);
+        drawWalls(board);
         SDL_RenderPresent(renderer);
     }
 };
