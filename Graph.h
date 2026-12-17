@@ -53,20 +53,20 @@ public:
         int dy=to.y-from.y;
 
         if(dx==0 && dy==1){
-            edges[from.x][from.y][0] = false;
-            edges[to.x][to.y][1] = false;
+            edges[from.x][from.y][UP] = false;
+            edges[to.x][to.y][DOWN] = false;
         }
         if(dx==0 && dy==-1){
-            edges[from.x][from.y][1]=false;
-            edges[to.x][to.y][0] = false;
+            edges[from.x][from.y][DOWN]=false;
+            edges[to.x][to.y][UP] = false;
         }
         if(dx==-1 && dy==0){
-            edges[from.x][from.y][2]=false;
-            edges[to.x][to.y][3] = false;
+            edges[from.x][from.y][LEFT]=false;
+            edges[to.x][to.y][RIGHT] = false;
         }
         if(dx==1 && dy==0){
-            edges[from.x][from.y][3] = false;
-            edges[to.x][to.y][2] = false;
+            edges[from.x][from.y][RIGHT] = false;
+            edges[to.x][to.y][LEFT] = false;
         }
     }
     void applyWall(const Wall& wall){

@@ -29,7 +29,7 @@ private:
             Position p = board.getPlayer(id).getPosition();
             SDL_Rect rect = {
                 offsetX + p.x * cellSize + 20,
-                offsetY + p.y * cellSize + 20,
+                offsetY + (8 - p.y) * cellSize + 20,
                 cellSize - 40,
                 cellSize - 40
             };
@@ -40,6 +40,24 @@ private:
                 SDL_SetRenderDrawColor(renderer, 200, 50, 50, 255);
             }
             SDL_RenderFillRect(renderer, &rect);
+            if (id == board.currentIndex() + 1) {
+                if (id == 1){
+                    SDL_SetRenderDrawColor(renderer, 25, 25, 100, 255);
+                }
+                else{
+                    SDL_SetRenderDrawColor(renderer, 100, 25, 25, 255);
+                }
+                // SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
+                for (int i = 0; i < 5; i++) {
+                    SDL_Rect rect2 = {
+                        offsetX + p.x * cellSize + 20 + i,
+                        offsetY + (8 - p.y) * cellSize + 20 + i,
+                        cellSize - 40 - 2 * i,
+                        cellSize - 40 - 2 * i
+                    };
+                    SDL_RenderDrawRect(renderer, &rect2);
+                }
+            }
         }
     }
     void drawWalls(const Board& board){
@@ -49,7 +67,7 @@ private:
             if (w.getOrientation() == Orientation::Horizontal){
                 rect = {
                     offsetX+pos.x*cellSize,
-                    offsetY+pos.y*cellSize+cellSize-5,
+                    offsetY+(7 - pos.y)*cellSize+cellSize-5,
                     cellSize * 2,
                     10
                 };
@@ -57,7 +75,7 @@ private:
             else{
                 rect = {
                     offsetX + pos.x*cellSize+cellSize-5,
-                    offsetY+pos.y*cellSize,
+                    offsetY+(7 - pos.y)*cellSize,
                     10,
                     cellSize * 2
                 };

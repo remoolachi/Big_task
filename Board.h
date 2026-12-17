@@ -19,7 +19,7 @@ class Board {
 
     public:
         //конструктор
-        Board(): players{ Player(Position(4, 8), 0, 1), Player(Position(4, 0), 8, 2) },
+        Board(): players{ Player(Position(4, 0), 8, 1), Player(Position(4, 8), 0, 2) },
                  currentPlayer(0){}
 
         void initialize();

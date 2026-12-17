@@ -19,7 +19,6 @@ public:
     Game(): keyboard(wallDispatcher, stepDispatcher){
         wallDispatcher.subscribe([this](const WallEvent& e){this->handleWall(e);});
         stepDispatcher.subscribe([this](const StepEvent& e){this->handleStep(e);});
-        board.AddWall(Wall(Position(4, 4), Orientation::Horizontal));
     }
 
     //постановка стены
@@ -38,7 +37,7 @@ public:
         Position from = board.getCurrentPlayer().getPosition();
 
         int dx[4] = {0, 0, -1, 1};
-        int dy[4] = {1, -1, 0, 0};
+        int dy[4] = {-1, 1, 0, 0};
 
         Position to(from.x + dx[e.direction], from.y + dy[e.direction]);
         if (!Rules::canMove(board, board.getGraph(), board.getCurrentPlayer(), to)){
@@ -48,7 +47,7 @@ public:
         board.SwitchPlayer();
     }
     void run(){
-        while (true){
+        while (!keyboard.ShouldClose()){
             render.draw(board);
             if (board.getCurrentPlayer().hasReachedGoal()){
                 std::cout << "Player " << board.getCurrentPlayer().getId() << " won" << std::endl;

@@ -29,11 +29,19 @@ class Keyboard{
                     stepDispatcher.dispatch(StepEvent(RIGHT));
                     break;
             }
+        } else if (event.type == SDL_QUIT) {
+            shouldClose = true;
         }
+    }
+
+    bool ShouldClose() const {
+        return shouldClose;
     }
     private:
         EventDispatcher<WallEvent>& wallDispatcher;
         EventDispatcher<StepEvent>& stepDispatcher;
+
+        bool shouldClose = false;
 
         void handleWall(){
             int cursorX = 4;
