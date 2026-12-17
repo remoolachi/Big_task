@@ -42,7 +42,30 @@ private:
             SDL_RenderFillRect(renderer, &rect);
         }
     }
-    void drawWalls(const Board& board){}
+    void drawWalls(const Board& board){
+        for (const Wall& w : board.getWalls()){
+            Position pos = w.getPosition();
+            SDL_Rect rect;
+            if (w.getOrientation() == Orientation::Horizontal){
+                rect = {
+                    offsetX+pos.x*cellSize,
+                    offsetY+pos.y*cellSize+cellSize-5,
+                    cellSize * 2,
+                    10
+                };
+            }
+            else{
+                rect = {
+                    offsetX + pos.x*cellSize+cellSize-5,
+                    offsetY+pos.y*cellSize,
+                    10,
+                    cellSize * 2
+                };
+            }
+            SDL_SetRenderDrawColor(renderer, 80, 40, 20, 255);
+            SDL_RenderFillRect(renderer, &rect);
+        }
+    }
 public:
     Render(){
         SDL_Init(SDL_INIT_VIDEO);

@@ -19,6 +19,7 @@ public:
     Game(): keyboard(wallDispatcher, stepDispatcher){
         wallDispatcher.subscribe([this](const WallEvent& e){this->handleWall(e);});
         stepDispatcher.subscribe([this](const StepEvent& e){this->handleStep(e);});
+        board.AddWall(Wall(Position(4, 4), Orientation::Horizontal));
     }
 
     //постановка стены
