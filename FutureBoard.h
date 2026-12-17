@@ -5,25 +5,113 @@
 #include "Wall.h"
 #include "Rules.h"
 #include "Exception.h"
-#include <iostream>
+#include "Event.h"
+#include "Rules.h"
 
-class FutureBoard : public Board{
-    public:
-        //конструктор
-        FutureBoard(const Board& original) : Board(original) {}
-        //конструктор копирования
-        FutureBoard(const FutureBoard& other) : Board(other) {}
+enum Mode {
+    MOVE,
+    WALL
+};
 
-        
-        void futureWall(const Wall& wall){
-            AddWall(wall);
+class FutureBoard{
+    int dx[4] = {0, 0, -1, 1};
+    int dy[4] = {-1, 1, 0, 0};
+    EventDispatcher<WallEvent> wallDispatcher;
+    EventDispatcher<StepEvent> stepDispatcher;
+
+    Board& board;
+    int mode = MOVE;
+    int cursorX = 4;
+    int cursorY = 4;
+    int direction=-1;
+    Orientation orient = Orientation::Horizontal;
+public:
+    //конструктор
+    FutureBoard(Board& original) : board(original) {
+        wallDispatcher.subscribe([this](const WallEvent& e){this->handleWall(e);});
+        stepDispatcher.subscribe([this](const StepEvent& e){this->handleStep(e);});
+    }
+
+    void setMode(int m){
+        mode=m;
+    }
+
+    void setOrientation(Orientation o) {
+        orient = o;
+    }
+
+    int getMode() const {
+        return mode;
+    }
+    int getCursorX() const {
+        return cursorX;
+    }
+    int getCursorY() const {
+        return cursorY;
+    }
+    Orientation getOrientation() const {
+        return orient;
+    }
+    int getDirection() const {
+        return direction;
+    }
+
+    void cursorMove(int dir){
+        cursorX += dx[dir];
+        cursorY += dy[dir];
+    }
+
+    void movePlayer(int dir) {
+        direction = dir;
+    }
+
+    void move(int dir) {
+        if (mode == MOVE) {
+            movePlayer(dir);
+        } else {
+            cursorMove(dir);
         }
-        void futureMove(int playerId, Position newPos){
-            MovePlayer(playerId, newPos);
+    }
+
+    void apply() {
+        if(mode == WALL){
+            wallDispatcher.dispatch(WallEvent(Position(cursorX,cursorY),orient));
+        } else {
+            stepDispatcher.dispatch(StepEvent(direction));
+        }
+    }
+
+    //постановка стены
+    void handleWall(const WallEvent& e){
+        Wall wall(e.pos, e.orient);
+        if (!Rules::canPlaceWall(board, wall)){
+            throw ExceptionInvalidWall();
         }
 
-        void futureSwitchPlayer(){
-            SwitchPlayer();
+        board.AddWall(wall);
+        board.SwitchPlayer();
+        mode = MOVE;
+        cursorX=4;
+        cursorY=4;
+        direction=-1;
+    }
+
+    //шаг
+    void handleStep(const StepEvent& e){
+        if(e.direction==-1){
+            throw ExceptionNoPath();
         }
+        Position from = board.getCurrentPlayer().getPosition();
+
+        Position to(from.x + dx[e.direction], from.y + dy[e.direction]);
+        if (!Rules::canMove(board, board.getGraph(), board.getCurrentPlayer(), to)){
+            throw ExceptionNoPath();
+        }
+        board.MovePlayer(board.getCurrentPlayer().getId(), to);
+        board.SwitchPlayer();
+        cursorX=4;
+        cursorY=4;
+        direction=-1;
+    }
 };
 #endif

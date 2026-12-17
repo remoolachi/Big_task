@@ -6,7 +6,6 @@
 #include "Player.h"
 #include "Exception.h"
 #include "Position.h"
-#include "FutureBoard.h"
 #define INF 1e6
 
 class Rules{
@@ -96,8 +95,8 @@ public:
             return false;
         }
 
-        FutureBoard fb(board);
-        fb.futureWall(wall);
+        Board fb(board);
+        fb.AddWall(wall);
 
         for (int i = 1; i <= 2; i++){
             const Player& p = fb.getPlayer(i);

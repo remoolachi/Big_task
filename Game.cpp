@@ -4,51 +4,62 @@
 #include "Event.h"
 #include "Render.h"
 #include "Exception.h"
+#include "FutureBoard.h"
 #include <iostream>
 #include <SDL.h>
 
 class Game{
 private:
     Board board;
-    EventDispatcher<WallEvent> wallDispatcher;
-    EventDispatcher<StepEvent> stepDispatcher;
+    FutureBoard futureBoard;
+    EventDispatcher<KeyboardEvent> keyboardDispatcher;
+    EventDispatcher<CloseEvent> closeDispatcher;
     Keyboard keyboard;
     Render render;
+
+    bool shouldClose = false;
+
 public:
     //конструктор
-    Game(): keyboard(wallDispatcher, stepDispatcher){
-        wallDispatcher.subscribe([this](const WallEvent& e){this->handleWall(e);});
-        stepDispatcher.subscribe([this](const StepEvent& e){this->handleStep(e);});
+    Game(): keyboard(keyboardDispatcher, closeDispatcher), futureBoard(board) {
+        closeDispatcher.subscribe([this](const CloseEvent& e){this->shouldClose = true;});
+        keyboardDispatcher.subscribe([this](const KeyboardEvent& e){this->onKeyboard(e);});
     }
 
-    //постановка стены
-    void handleWall(const WallEvent& e){
-        Wall wall(e.pos, e.orient);
-        if (!Rules::canPlaceWall(board, wall)){
-            throw ExceptionInvalidWall();
+    void onKeyboard(const KeyboardEvent& e) {
+        switch (e.key) {
+            case SDLK_w:
+                futureBoard.move(UP);
+                break;
+            case SDLK_s:
+                futureBoard.move(DOWN);
+                break;
+            case SDLK_a:
+                futureBoard.move(LEFT);
+                break;
+            case SDLK_d:
+                futureBoard.move(RIGHT);
+                break;
+            case SDLK_1:
+                futureBoard.setMode(MOVE);
+                break;
+            case SDLK_2:
+                futureBoard.setMode(WALL);
+                break;
+            case SDLK_h:
+                futureBoard.setOrientation(Orientation::Horizontal);
+                break;
+            case SDLK_v:
+                futureBoard.setOrientation(Orientation::Vertical);
+                break;
+            case SDLK_e:
+                futureBoard.apply();
+                break;
         }
-
-        board.AddWall(wall);
-        board.SwitchPlayer();
-    }
-
-    //шаг
-    void handleStep(const StepEvent& e){
-        Position from = board.getCurrentPlayer().getPosition();
-
-        int dx[4] = {0, 0, -1, 1};
-        int dy[4] = {-1, 1, 0, 0};
-
-        Position to(from.x + dx[e.direction], from.y + dy[e.direction]);
-        if (!Rules::canMove(board, board.getGraph(), board.getCurrentPlayer(), to)){
-            throw ExceptionNoPath();
-        }
-        board.MovePlayer(board.getCurrentPlayer().getId(), to);
-        board.SwitchPlayer();
     }
     void run(){
-        while (!keyboard.ShouldClose()){
-            render.draw(board);
+        while (!shouldClose){
+            render.draw(board, futureBoard);
             if (board.getCurrentPlayer().hasReachedGoal()){
                 std::cout << "Player " << board.getCurrentPlayer().getId() << " won" << std::endl;
                 return;

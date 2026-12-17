@@ -26,6 +26,17 @@ public:
     StepEvent(int dir) : direction(dir) {}
 };
 
+class KeyboardEvent : public Event {
+public:
+    int key;
+    KeyboardEvent(int k) : key(k) {}
+};
+
+class CloseEvent : public Event {
+public:
+    CloseEvent() {}
+};
+
 template <typename T>
 class EventDispatcher{
     static_assert(std::is_base_of<Event, T>::value, "T must inherit from Event");
