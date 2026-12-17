@@ -2,8 +2,8 @@
 #define DIRECTION_H
 
 enum Direction {
-    UP=0,
-    DOWN,
+    DOWN=0,
+    UP,
     LEFT,
     RIGHT
 };

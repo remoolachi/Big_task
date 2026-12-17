@@ -49,11 +49,11 @@ public:
         while (true){
             render.draw(board);
             if (board.getCurrentPlayer().hasReachedGoal()){
-                std::cout << "Игрок " << board.getCurrentPlayer().getId() << "попеда" << std::endl;
+                std::cout << "Player " << board.getCurrentPlayer().getId() << " won" << std::endl;
                 return;
             }
             if (board.getPlayer(2).hasReachedGoal()){
-                std::cout << "Игрок 2 попедил" << std::endl;
+                std::cout << "Player 2 won" << std::endl;
                 return;
             }
             keyboard.Dispatch();
