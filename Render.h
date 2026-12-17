@@ -1,5 +1,6 @@
 #ifndef SDLRENDER_H
 #define SDLRENDER_H
+#define SDL_MAIN_HANDLED
 #include <SDL.h>
 #include "Board.h"
 
