@@ -5,30 +5,32 @@
 #include "Exception.h"
 #include "Direction.h"
 #include <iostream>
-
+#include "Render.h"
 class Keyboard{
     public:
         Keyboard(EventDispatcher<WallEvent>& wd, EventDispatcher<StepEvent>& sd) : wallDispatcher(wd), stepDispatcher(sd) {}
 
         void Dispatch(){
-            char key;
-            std::cout << "1 - поставить стенку, 2 - сделать шаг: ";
-            std::cin >> key;
-            try{
-                if (key == '1'){
-                    handleWall();
-                }
-                else if (key == '2'){
-                    handleStep();
-                }
-                else{
-                    throw ExceptionWrongKey();
-                }
-            }
-            catch(const ExceptionWrongKey&){
-                std::cout << "Wrong key, try again" << std::endl;
+        SDL_Event event;
+        if (!SDL_PollEvent(&event)) return;   // нет событий — выходим
+
+        if (event.type == SDL_KEYDOWN){
+            switch (event.key.keysym.sym){
+                case SDLK_w: 
+                    stepDispatcher.dispatch(StepEvent(UP));
+                    break;
+                case SDLK_s:
+                    stepDispatcher.dispatch(StepEvent(DOWN));
+                    break;
+                case SDLK_a:
+                    stepDispatcher.dispatch(StepEvent(LEFT));
+                    break;
+                case SDLK_d:
+                    stepDispatcher.dispatch(StepEvent(RIGHT));
+                    break;
             }
         }
+    }
     private:
         EventDispatcher<WallEvent>& wallDispatcher;
         EventDispatcher<StepEvent>& stepDispatcher;
