@@ -3,6 +3,7 @@
 #include "Keyboard.h"
 #include "Event.h"
 #include "Render.h"
+#include "Exception.h"
 #include <iostream>
 #include <SDL.h>
 
@@ -56,7 +57,12 @@ public:
                 std::cout << "Player 2 won" << std::endl;
                 return;
             }
+            try {
             keyboard.Dispatch();
+            }
+            catch (const Exception& e){
+                std::cout << "Exception: " << e.error() << std::endl;
+            }
             SDL_Delay(16);
         }
     }
