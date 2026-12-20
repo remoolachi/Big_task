@@ -60,8 +60,8 @@ public:
     void run(){
         while (!shouldClose){
             render.draw(board, futureBoard);
-            if (board.getCurrentPlayer().hasReachedGoal()){
-                std::cout << "Player " << board.getCurrentPlayer().getId() << " won" << std::endl;
+            if (board.getPlayer(1).hasReachedGoal()){
+                std::cout << "Player 1 won" << std::endl;
                 return;
             }
             if (board.getPlayer(2).hasReachedGoal()){
@@ -78,7 +78,7 @@ public:
         }
     }
 };
-int main(){
+int main(int argc, char* argv[]){
     Game g;
     g.run();
     return 0;
