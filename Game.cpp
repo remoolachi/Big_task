@@ -3,6 +3,7 @@
 #include "Keyboard.h"
 #include "Event.h"
 #include "Render.h"
+#include "Bot.h"
 #include "Exception.h"
 #include "FutureBoard.h"
 #include <iostream>
