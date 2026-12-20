@@ -56,32 +56,32 @@ public:
         }
         return best;
     }
-    bool chooseWall(const Board& board, int botId, int playerId,Wall& outwall){
-        int botDist = Rules::pathLength(board.getGraph(),board.getPlayer(botId).getPosition(),board.getPlayer(botId).getGoal());
-        int playerDist=Rules::pathLength(board.getGraph(),board.getPlayer(playerId).getPosition(),board.getPlayer(playerId).getGoal());
-        bool f=false;
-        for(int x=0;x<8;x++){
-            for(int y=0;y<8;y++){
-                for(int orientation=0;orientation<2;orientation++){
-                    Orientation orient;
-                    if(orientation==0){
-                        orient=Orientation::Horizontal;
-                    }
-                    else{
-                        orient=Orientation::Vertical;
-                    }
+
+    bool chooseWall(const Board& board, int botId, int playerId, Wall& outwall){
+        int botDist = Rules::pathLength(board.getGraph(), board.getPlayer(botId).getPosition(), board.getPlayer(botId).getGoal());
+        int playerDist = Rules::pathLength(board.getGraph(), board.getPlayer(playerId).getPosition(), board.getPlayer(playerId).getGoal());
+        bool f = false;
+
+        for (int x = 0; x < 8; x++){
+            for (int y = 0; y < 8; y++){
+                for (int orientation = 0; orientation < 2; orientation++){
+                    Orientation orient = (orientation == 0) ? Orientation::Horizontal : Orientation::Vertical;
                     Wall w(Position(x, y), orient);
-                    if(!Rules::canPlaceWall(board,w)){
+
+                    if (!Rules::canPlaceWall(board, w)){
                         continue;
                     }
-                    FutureBoard fb(board);
-                    fb.futureWall(w);
-                    int newbotDist = Rules::pathLength(fb.getGraph(),fb.getPlayer(botId).getPosition(),fb.getPlayer(botId).getGoal());
-                    int newplayerDist=Rules::pathLength(fb.getGraph(),fb.getPlayer(playerId).getPosition(),fb.getPlayer(playerId).getGoal());
-                    if(newplayerDist==INF){
+
+                    Board fb(board);
+                    fb.AddWall(w);
+
+                    int newbotDist = Rules::pathLength(fb.getGraph(), fb.getPlayer(botId).getPosition(), fb.getPlayer(botId).getGoal());
+                    int newplayerDist = Rules::pathLength(fb.getGraph(), fb.getPlayer(playerId).getPosition(), fb.getPlayer(playerId).getGoal());
+
+                    if (newplayerDist == INF){
                         continue;
                     }
-                    if(newbotDist>botDist){
+                    if (newbotDist > botDist){
                         continue;
                     }
                     if (newplayerDist > playerDist){
@@ -89,12 +89,12 @@ public:
                         outwall = w;
                         f = true;
                     }
-
                 }
             }
         }
         return f;
     }
+
     void chooseAction(const Board& board){
         const Player& bot = board.getCurrentPlayer();
         int botId = bot.getId();
@@ -130,16 +130,16 @@ private:
     Direction directionFromPositions(Position from, Position to){
         int dx = to.x - from.x;
         int dy = to.y - from.y;
-        if (dx == 0 && dy == 1){
+        if (dx == 0 && dy > 0){
             return UP;
         }
-        if (dx == 0 && dy == -1){
+        if (dx == 0 && dy < 0){
             return DOWN;
         }
-        if (dx == -1 && dy == 0){
+        if (dx < 0 && dy == 0){
             return LEFT;
         }
-        if (dx == 1 && dy == 0){
+        if (dx > 0 && dy == 0){
             return RIGHT;
         }
         throw ExceptionOutOfRange();

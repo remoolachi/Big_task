@@ -23,48 +23,48 @@ public:
         }
     }
     
-    bool hasEdge(const Position& from, const Position& to)const{
+    bool hasEdge(const Position& from, const Position& to) const {
         if(!from.isNeighbor(to)){
             return false;
         }
-        int dx= to.x - from.x;
-        int dy=to.y-from.y;
-//вверх
-        if(dx==0 && dy==1){
+        int dx = to.x - from.x;
+        int dy = to.y - from.y;
+        //вверх
+        if(dx == 0 && dy == 1){
             return edges[from.x][from.y][UP];
         }
-//вниз
-        if(dx==0 && dy==-1){
+        //вниз
+        if(dx == 0 && dy == -1){
             return edges[from.x][from.y][DOWN];
         }
-//влево
-        if(dx==-1 && dy==0){
+        //влево
+        if(dx == -1 && dy == 0){
             return edges[from.x][from.y][LEFT];
         }
-//вправо
-        if(dx==1 && dy==0){
+        //вправо
+        if(dx == 1 && dy == 0){
             return edges[from.x][from.y][RIGHT];
         }
         return false;
     }
     
     void removeEdge(const Position& from, const Position& to){
-        int dx= to.x - from.x;
-        int dy=to.y-from.y;
+        int dx = to.x - from.x;
+        int dy = to.y - from.y;
 
-        if(dx==0 && dy==1){
+        if(dx == 0 && dy == 1){
             edges[from.x][from.y][UP] = false;
             edges[to.x][to.y][DOWN] = false;
         }
-        if(dx==0 && dy==-1){
-            edges[from.x][from.y][DOWN]=false;
+        if(dx == 0 && dy == -1){
+            edges[from.x][from.y][DOWN] = false;
             edges[to.x][to.y][UP] = false;
         }
-        if(dx==-1 && dy==0){
-            edges[from.x][from.y][LEFT]=false;
+        if(dx == -1 && dy == 0){
+            edges[from.x][from.y][LEFT] = false;
             edges[to.x][to.y][RIGHT] = false;
         }
-        if(dx==1 && dy==0){
+        if(dx == 1 && dy == 0){
             edges[from.x][from.y][RIGHT] = false;
             edges[to.x][to.y][LEFT] = false;
         }

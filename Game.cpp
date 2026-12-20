@@ -15,19 +15,28 @@ private:
     FutureBoard futureBoard;
     EventDispatcher<KeyboardEvent> keyboardDispatcher;
     EventDispatcher<CloseEvent> closeDispatcher;
+    EventDispatcher<StepEvent> botStepDispatcher;
+    EventDispatcher<WallEvent> botWallDispatcher;
     Keyboard keyboard;
     Render render;
+    Bot bot;
 
     bool shouldClose = false;
 
 public:
     //конструктор
-    Game(): keyboard(keyboardDispatcher, closeDispatcher), futureBoard(board) {
+    Game(): keyboard(keyboardDispatcher, closeDispatcher), futureBoard(board),bot(botStepDispatcher, botWallDispatcher){
         closeDispatcher.subscribe([this](const CloseEvent& e){this->shouldClose = true;});
         keyboardDispatcher.subscribe([this](const KeyboardEvent& e){this->onKeyboard(e);});
+        botStepDispatcher.subscribe([this](const StepEvent& e){ this->futureBoard.handleStep(e); });
+        botWallDispatcher.subscribe([this](const WallEvent& e){ this->futureBoard.handleWall(e); });
     }
 
-    void onKeyboard(const KeyboardEvent& e) {
+    void onKeyboard(const KeyboardEvent& e){
+        //игрок 2- бот
+        if (board.getCurrentPlayer().getId() == 2) {
+            return;
+        }
         switch (e.key) {
             case SDLK_w:
                 futureBoard.move(UP);
@@ -69,8 +78,14 @@ public:
                 std::cout << "Player 2 won" << std::endl;
                 return;
             }
-            try {
-            keyboard.Dispatch();
+            try{
+                if (board.getCurrentPlayer().getId() == 2){
+                    SDL_Delay(300);
+                    bot.chooseAction(board);
+                }
+                else{
+                    keyboard.Dispatch();
+                }
             }
             catch (const Exception& e){
                 std::cout << "Exception: " << e.error() << std::endl;

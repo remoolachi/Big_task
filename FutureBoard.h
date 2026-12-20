@@ -57,8 +57,12 @@ public:
     }
 
     void cursorMove(int dir){
-        cursorX += dx[dir];
-        cursorY += dy[dir];
+        switch (dir) {
+            case UP:    cursorY += 1; break;
+            case DOWN:  cursorY -= 1; break;
+            case LEFT:  cursorX -= 1; break;
+            case RIGHT: cursorX += 1; break;
+        }
     }
 
     void movePlayer(int dir) {
@@ -98,20 +102,28 @@ public:
 
     //шаг
     void handleStep(const StepEvent& e){
-        if(e.direction==-1){
+        if(e.direction == -1){
             throw ExceptionNoPath();
         }
         Position from = board.getCurrentPlayer().getPosition();
+        Position to = from;
 
-        Position to(from.x + dx[e.direction], from.y + dy[e.direction]);
+        switch (e.direction) {
+            case UP:    to.y += 1; break;
+            case DOWN:  to.y -= 1; break;
+            case LEFT:  to.x -= 1; break;
+            case RIGHT: to.x += 1; break;
+            default:    throw ExceptionNoPath();
+        }
+
         if (!Rules::canMove(board, board.getGraph(), board.getCurrentPlayer(), to)){
             throw ExceptionNoPath();
         }
         board.MovePlayer(board.getCurrentPlayer().getId(), to);
         board.SwitchPlayer();
-        cursorX=4;
-        cursorY=4;
-        direction=-1;
+        cursorX = 4;
+        cursorY = 4;
+        direction = -1;
     }
 };
 #endif
