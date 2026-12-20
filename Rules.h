@@ -1,6 +1,7 @@
 #ifndef RULES_H
 #define RULES_H
 #include <queue>
+#include <cmath>
 #include "Graph.h"
 #include "Board.h"
 #include "Player.h"
@@ -93,6 +94,30 @@ public:
         Position pos = wall.getPosition();
         if (pos.x < 0 || pos.x >= 8 || pos.y < 0 || pos.y >= 8){
             return false;
+        }
+
+        //проверка пересечения и наложения стен
+        for (const Wall& existing : board.getWalls()){
+            Position ePos = existing.getPosition();
+
+            //крест накрест
+            if (ePos.x == pos.x && ePos.y == pos.y){
+                return false;
+            }
+
+            //наложение
+            if (existing.getOrientation() == wall.getOrientation()){
+                if (wall.getOrientation() == Orientation::Horizontal){
+                    if (ePos.y == pos.y && std::abs(ePos.x - pos.x) <= 1){
+                        return false;
+                    }
+                }
+                else{
+                    if (ePos.x == pos.x && std::abs(ePos.y - pos.y) <= 1){
+                        return false;
+                    }
+                }
+            }
         }
 
         Board fb(board);
