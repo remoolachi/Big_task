@@ -13,18 +13,17 @@ public:
 
     void Dispatch(){
         SDL_Event event;
-        while (SDL_PollEvent(&event)){
+        int flag = 1;
+        while (SDL_PollEvent(&event) && flag){
             if (event.type == SDL_QUIT){
-                //shouldClose = true;
                 closeDisatcher.dispatch(CloseEvent());
-                return;
+                flag = 0;
             }
             if (event.type == SDL_KEYDOWN){
                 switch (event.key.keysym.sym){
                     case SDLK_ESCAPE:
-                        //shouldClose = true;
                         closeDisatcher.dispatch(CloseEvent());
-                        return;
+                        flag = 0;
                     default:
                         keyboardDisatcher.dispatch(KeyboardEvent(event.key.keysym.sym));
                 }

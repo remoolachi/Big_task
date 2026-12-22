@@ -33,8 +33,7 @@ public:
     }
 
     void onKeyboard(const KeyboardEvent& e){
-        //игрок 2- бот
-        if (board.getCurrentPlayer().getId() == 2) {
+        if (board.getCurrentPlayer().getId() == 2){
             return;
         }
         switch (e.key) {

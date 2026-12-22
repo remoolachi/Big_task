@@ -23,7 +23,7 @@ public:
 class ExceptionNoPath: public Exception{
 public:
     virtual const char * error()const{
-        return "No path between cells (wall blocks)";
+        return "No path between cells";
     }
 };
 

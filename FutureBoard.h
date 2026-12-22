@@ -58,9 +58,9 @@ public:
 
     void cursorMove(int dir){
         switch (dir) {
-            case UP:    cursorY += 1; break;
-            case DOWN:  cursorY -= 1; break;
-            case LEFT:  cursorX -= 1; break;
+            case UP: cursorY += 1; break;
+            case DOWN: cursorY -= 1; break;
+            case LEFT: cursorX -= 1; break;
             case RIGHT: cursorX += 1; break;
         }
     }
@@ -72,7 +72,8 @@ public:
     void move(int dir) {
         if (mode == MOVE) {
             movePlayer(dir);
-        } else {
+        }
+        else {
             cursorMove(dir);
         }
     }
@@ -80,7 +81,8 @@ public:
     void apply() {
         if(mode == WALL){
             wallDispatcher.dispatch(WallEvent(Position(cursorX,cursorY),orient));
-        } else {
+        }
+        else {
             stepDispatcher.dispatch(StepEvent(direction));
         }
     }

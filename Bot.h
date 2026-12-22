@@ -106,6 +106,7 @@ public:
             playerId = 1;
         }
         const Player& player = board.getPlayer(playerId);
+        int flag = 1;
 
         int botDist = Rules::pathLength(board.getGraph(),bot.getPosition(),bot.getGoal());
         int playerDist=Rules::pathLength(board.getGraph(),player.getPosition(),player.getGoal());
@@ -113,15 +114,17 @@ public:
             Wall bestWall(Position(0,0),Orientation::Horizontal);
             if (chooseWall(board, botId, playerId, bestWall)){
                 wallDispatcher.dispatch(WallEvent(bestWall.getPosition(),bestWall.getOrientation()));
-                return;
+                flag = 0;
             }
         }
-        Position step = chooseMove(board);
-        if(step.isEqual(Position(INF,INF))){
-            throw ExceptionNoPath();
+        if(flag){
+            Position step = chooseMove(board);
+            if(step.isEqual(Position(INF,INF))){
+                throw ExceptionNoPath();
+            }
+            Direction d=directionFromPositions(bot.getPosition(),step);
+            stepDispatcher.dispatch(StepEvent(d));
         }
-        Direction d=directionFromPositions(bot.getPosition(),step);
-        stepDispatcher.dispatch(StepEvent(d));
 
     }
 private:
