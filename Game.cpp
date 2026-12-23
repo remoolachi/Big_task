@@ -3,7 +3,7 @@
 #include "Rules.h"
 #include "Exception.h"
 #include <iostream>
-#include <SDL.h>
+#include <SDL3/SDL.h>
 
 
 
@@ -19,16 +19,16 @@ void Game::onKeyboard(const KeyboardEvent& e){
         return;
     }
     switch (e.key) {
-        case SDLK_w:
+        case SDLK_W:
             futureBoard.move(UP);
             break;
-        case SDLK_s:
+        case SDLK_S:
             futureBoard.move(DOWN);
             break;
-        case SDLK_a:
+        case SDLK_A:
             futureBoard.move(LEFT);
             break;
-        case SDLK_d:
+        case SDLK_D:
             futureBoard.move(RIGHT);
             break;
         case SDLK_1:
@@ -37,13 +37,13 @@ void Game::onKeyboard(const KeyboardEvent& e){
         case SDLK_2:
             futureBoard.setMode(WALL);
             break;
-        case SDLK_h:
+        case SDLK_H:
             futureBoard.setOrientation(Orientation::Horizontal);
             break;
-        case SDLK_v:
+        case SDLK_V:
             futureBoard.setOrientation(Orientation::Vertical);
             break;
-        case SDLK_e:
+        case SDLK_E:
             futureBoard.apply();
             break;
     }

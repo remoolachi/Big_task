@@ -7,17 +7,17 @@ void Keyboard::Dispatch(){
     SDL_Event event;
     int flag = 1;
     while (SDL_PollEvent(&event) && flag){
-        if (event.type == SDL_QUIT){
+        if (event.type == SDL_EVENT_QUIT){
             closeDisatcher.dispatch(CloseEvent());
             flag = 0;
         }
-        if (event.type == SDL_KEYDOWN){
-            switch (event.key.keysym.sym){
+        if (event.type == SDL_EVENT_KEY_DOWN){
+            switch (event.key.key){
                 case SDLK_ESCAPE:
                     closeDisatcher.dispatch(CloseEvent());
                     flag = 0;
                 default:
-                    keyboardDisatcher.dispatch(KeyboardEvent(event.key.keysym.sym));
+                    keyboardDisatcher.dispatch(KeyboardEvent(event.key.key));
             }
         }
     }

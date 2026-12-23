@@ -1,6 +1,6 @@
 #ifndef SDLRENDER_H
 #define SDLRENDER_H
-#include <SDL.h>
+#include <SDL3/SDL.h>
 #include "Board.h"
 #include "Wall.h"
 #include "FutureBoard.h"

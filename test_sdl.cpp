@@ -1,6 +1,6 @@
 #ifndef SDLRENDER_H
 #define SDLRENDER_H
-#include <SDL.h>
+#include <SDL3/SDL.h>
 
 
 class Render{
@@ -10,8 +10,8 @@ private:
 public:
     Render(){
         SDL_Init(SDL_INIT_VIDEO);
-        window = SDL_CreateWindow("Quoridor",SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED,720, 720, SDL_WINDOW_SHOWN);
-        renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED);
+        window = SDL_CreateWindow("Quoridor",720, 720, 0);
+        renderer = SDL_CreateRenderer(window, nullptr);
     }
     ~Render() {
         SDL_DestroyRenderer(renderer);
