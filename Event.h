@@ -17,24 +17,24 @@ public:
     Position pos;
     Orientation orient;
 
-    WallEvent(Position p, Orientation o) : pos(p), orient(o) {}
+    WallEvent(Position p, Orientation o);
 };
 
 class StepEvent : public Event{
 public:
     int direction;   //0 -вверх, 1-вниз, 2-влево, 3-вправо
-    StepEvent(int dir) : direction(dir) {}
+    StepEvent(int dir);
 };
 
 class KeyboardEvent : public Event {
 public:
     int key;
-    KeyboardEvent(int k) : key(k) {}
+    KeyboardEvent(int k);
 };
 
 class CloseEvent : public Event {
 public:
-    CloseEvent() {}
+    CloseEvent();
 };
 
 template <typename T>

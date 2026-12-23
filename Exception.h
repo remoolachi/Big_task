@@ -3,53 +3,37 @@
 
 class Exception{
 public:
-    virtual ~Exception() {}
-    virtual const char * error()const{
-        return "Error404";
-    }
+    virtual ~Exception();
+    virtual const char * error()const;
 };
 class ExceptionOutOfRange: public Exception {
 public:
-    virtual const char* error() const override {
-        return "Position out of range";
-    }
+    virtual const char* error() const override;
 };
 class ExceptionNotNeighbor: public Exception {
 public:
-    virtual const char* error() const override {
-        return "Cells are not neighbors";
-    }
+    virtual const char* error() const override;
 };
 class ExceptionNoPath: public Exception{
 public:
-    virtual const char * error()const{
-        return "No path between cells";
-    }
+    virtual const char * error()const;
 };
 
 class ExceptionInvalidWall: public Exception{
 public:
-    virtual const char * error()const{
-        return "Invalid wall position or orientation";
-    }
+    virtual const char * error()const;
 };
 
 class ExceptionWallCollision: public Exception{
 public:
-    virtual const char * error()const{
-        return "Wall collides with another wall or border";
-    }
+    virtual const char * error()const;
 };
 class ExceptionIncorrectId: public Exception{
 public:
-    const char* error() const override {
-        return "Incorrect player id";
-    }
+    const char* error() const override;
 };
 class ExceptionWrongKey: public Exception{
 public:
-    const char* error() const override {
-        return "Wrong key";
-    }
+    const char* error() const override;
 };
 #endif

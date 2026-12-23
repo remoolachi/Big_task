@@ -8,24 +8,17 @@ enum class Orientation{
 };
 
 class Wall{
-    private:
+private:
 
-        Position position;
-        Orientation orientation;
+    Position position;
+    Orientation orientation;
 
-    public:
+public:
 
-        Wall(Position pos, Orientation orient){
-            position = pos;
-            orientation = orient;
-        }
+    Wall(Position pos, Orientation orient);
 
-        Position getPosition()const{
-            return position;
-        }
-        Orientation getOrientation()const{
-            return orientation;
-        }
+    Position getPosition()const;
+    Orientation getOrientation()const;
 
 };
 #endif
